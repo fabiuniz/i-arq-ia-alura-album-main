@@ -2,6 +2,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 import os
 import glob
 
@@ -28,6 +29,9 @@ def hello_world():
 # 2. Definição dos caminhos absolutos para a pasta das figurinhas
 PASTA_BASE = os.path.dirname(os.path.abspath(__file__))
 PASTA_IMAGENS = os.path.join(PASTA_BASE, "figurinhas")
+
+# Configura o serviço de arquivos estáticos montando a pasta de figurinhas na rota "/imgs"
+app.mount("/imgs", StaticFiles(directory=PASTA_IMAGENS), name="imgs")
 
 # 3. Lista contendo as 30 figurinhas oficiais do álbum.
 # Apenas os ids de 1 a 29 possuem imagens físicas correspondentes no diretório figurinhas/, 
