@@ -17,6 +17,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Rota raiz ("/") para retornar a mensagem de boas-vindas do exercício
+@app.get("/")
+def hello_world():
+    """
+    Retorna uma mensagem simples de Olá Mundo.
+    """
+    return {"mensagem": "Olá, mundo! 🌍"}
+
 # 2. Definição dos caminhos absolutos para a pasta das figurinhas
 PASTA_BASE = os.path.dirname(os.path.abspath(__file__))
 PASTA_IMAGENS = os.path.join(PASTA_BASE, "figurinhas")
