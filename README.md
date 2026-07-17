@@ -1,6 +1,6 @@
 <!--
-Label: 🚀 Alura Album: Copa do Mundo Tech - Plataforma Interativa de Figurinhas Virtuais
-Description: 👻 Descrição do projeto: Desenvolvimento de um álbum de figurinhas virtual e interativo focado em grandes personalidades da tecnologia nacional e internacional, conectando um frontend imersivo a uma API dinâmica em FastAPI.
+Label: 🏆 Alura Album: Copa do Mundo Tech - Plataforma Interativa de Figurinhas Virtuais
+Description: 🌍 Descrição do projeto: Desenvolvimento de um álbum de figurinhas virtual e interativo focado em grandes personalidades da tecnologia nacional e internacional, conectando um frontend imersivo a uma API dinâmica em FastAPI.
 technical_requirement: Lógica de Programação, Estrutura de Dados, Networking, Inglês Técnico, Resolução de Problemas.
 skills: Aprendizado Contínuo, Design de Sistemas Escaláveis, Metodologias Ágeis (Scrum/Kanban), DevOps e CI/CD, Pensamento Crítico e Análise, Comunicação Interpessoal, Autogestão de Tempo, Liderança e Mentoria.
 professions: Desenvolvedor(a) Full Stack, Engenheiro(a) de Dados, Cientista de Dados, Engenheiro(a) de DevOps, Especialista em Cibersegurança, Arquiteto(a) de Software, Gerente de Produto (PM).
