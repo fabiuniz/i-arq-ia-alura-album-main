@@ -9,6 +9,10 @@ import glob
 # Inicializa o aplicativo FastAPI
 app = FastAPI()
 
+# Definição dos caminhos absolutos para a pasta base e a pasta de figurinhas
+PASTA_BASE = os.path.dirname(os.path.abspath(__file__))
+PASTA_IMAGENS = os.path.join(PASTA_BASE, "figurinhas")
+
 # 1. Configura o middleware CORS para liberar requisições de qualquer origem (inclusive o frontend local)
 app.add_middleware(
     CORSMiddleware,
@@ -18,20 +22,32 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Rota raiz ("/") para retornar a mensagem de boas-vindas do exercício
-@app.get("/")
-def hello_world():
-    """
-    Retorna uma mensagem simples de Olá Mundo.
-    """
-    return {"mensagem": "Olá, mundo! 🌍"}
-
-# 2. Definição dos caminhos absolutos para a pasta das figurinhas
-PASTA_BASE = os.path.dirname(os.path.abspath(__file__))
-PASTA_IMAGENS = os.path.join(PASTA_BASE, "figurinhas")
-
 # Configura o serviço de arquivos estáticos montando a pasta de figurinhas na rota "/imgs"
 app.mount("/imgs", StaticFiles(directory=PASTA_IMAGENS), name="imgs")
+
+# Rota raiz ("/") para servir o frontend index.html
+@app.get("/")
+def obter_home():
+    """
+    Serve a página principal (index.html) do álbum de figurinhas.
+    """
+    return FileResponse(os.path.join(PASTA_BASE, "index.html"))
+
+# Rota para servir o style.css
+@app.get("/style.css")
+def obter_css():
+    """
+    Serve o arquivo de estilos CSS.
+    """
+    return FileResponse(os.path.join(PASTA_BASE, "style.css"))
+
+# Rota para servir o app.js
+@app.get("/app.js")
+def obter_js():
+    """
+    Serve o arquivo de comportamento JavaScript.
+    """
+    return FileResponse(os.path.join(PASTA_BASE, "app.js"))
 
 # 3. Lista contendo as 30 figurinhas oficiais do álbum.
 # Apenas os ids de 1 a 29 possuem imagens físicas correspondentes no diretório figurinhas/, 
@@ -66,7 +82,7 @@ figurinhas = [
     {"id": 27, "nome": "Gi Space Coding", "categoria": "BRASIL", "imagem_url": "/figurinhas/27/imagem"},
     {"id": 28, "nome": "Vinicius Neves", "categoria": "BRASIL", "imagem_url": "/figurinhas/28/imagem"},
     {"id": 29, "nome": "Rafaela Ballerini", "categoria": "BRASIL", "imagem_url": "/figurinhas/29/imagem"},
-    # {"id": 30, "nome": "Você", "categoria": "BRASIL", "imagem_url": "/figurinhas/30/imagem"}
+    {"id": 30, "nome": "Você", "categoria": "BRASIL", "imagem_url": "/figurinhas/30/imagem"}
 ]
 
 # 4. Endpoint GET "/figurinhas" para retornar a lista de figurinhas ativas
